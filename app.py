@@ -61,16 +61,6 @@ st.markdown("""
 # ============== CONFIGURATION ==============
 
 ASSETS = {
-    "Crypto": {
-        "BTC/USD": {"symbol": "BTC-USD", "pip": 1, "volatile": True, "session_sensitive": False},
-        "ETH/USD": {"symbol": "ETH-USD", "pip": 0.01, "volatile": True, "session_sensitive": False},
-        "SOL/USD": {"symbol": "SOL-USD", "pip": 0.01, "volatile": True, "session_sensitive": False},
-        "XRP/USD": {"symbol": "XRP-USD", "pip": 0.0001, "volatile": True, "session_sensitive": False},
-        "ADA/USD": {"symbol": "ADA-USD", "pip": 0.0001, "volatile": True, "session_sensitive": False},
-        "DOGE/USD": {"symbol": "DOGE-USD", "pip": 0.00001, "volatile": True, "session_sensitive": False},
-        "AVAX/USD": {"symbol": "AVAX-USD", "pip": 0.01, "volatile": True, "session_sensitive": False},
-        "LINK/USD": {"symbol": "LINK-USD", "pip": 0.01, "volatile": True, "session_sensitive": False},
-    },
     "Forex": {
         "EUR/USD": {"symbol": "EURUSD=X", "pip": 0.0001, "volatile": False, "session_sensitive": True},
         "GBP/USD": {"symbol": "GBPUSD=X", "pip": 0.0001, "volatile": False, "session_sensitive": True},
@@ -2053,11 +2043,12 @@ def main():
         
         col1, col2 = st.columns(2)
         with col1:
-            asset_type = st.selectbox("Type", ["Crypto", "Forex"])
+            asset_type = "Forex"
+            st.markdown("**Forex Pairs**")
         with col2:
-            asset_name = st.selectbox("Asset", list(ASSETS[asset_type].keys()))
+            asset_name = st.selectbox("Asset", list(ASSETS["Forex"].keys()))
         
-        asset_config = ASSETS[asset_type][asset_name]
+        asset_config = ASSETS["Forex"][asset_name]
         
         if st.button("🔍 Analyze", type="primary"):
             with st.spinner("Running AI analysis..."):
